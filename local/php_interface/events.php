@@ -1,6 +1,7 @@
 <?php
 
 use Bitrix\Main\EventManager;
+use Otus\Events\EventHandlerFactory;
 
 $eventManager = EventManager::getInstance();
 
@@ -25,3 +26,9 @@ $eventManager->addEventHandler('main', 'OnBeforeProlog', [
     '\Otus\Events\Main',
     'beforePrologHandler',
 ]);
+
+$eventManager->addEventHandler('iblock', 'OnBeforeIblockElementAdd', function (array &$fields) {
+    $handler = EventHandlerFactory::create($fields['IBLOCK_ID']);
+    $fields = $handler?->onBeforeAdd($fields);
+    return $fields;
+});
