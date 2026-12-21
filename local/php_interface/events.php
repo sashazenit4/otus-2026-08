@@ -32,3 +32,5 @@ $eventManager->addEventHandler('iblock', 'OnBeforeIblockElementAdd', function (a
     $fields = $handler?->onBeforeAdd($fields);
     return $fields;
 });
+
+$eventManager->addEventHandlerCompatible('rest', 'OnRestServiceBuildDescription', ['\Otus\Rest\Event', 'onRestServiceBuildDescriptionHandler']);
