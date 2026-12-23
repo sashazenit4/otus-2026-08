@@ -1,0 +1,25 @@
+<?php
+
+use Bitrix\Main\DI\ServiceLocator;
+use Bitrix\Main\UserTable;
+use Otus\Entity\Main\UserRepository;
+
+$sl = ServiceLocator::getInstance();
+
+return array(
+  'services' => [
+    'value' => [
+      'user.repository' => [
+        // 'className' => Otus\Entity\Main\UserRepository::class, - используем, если у класс нет аргументов в construct
+        // 'constuctorParameters' => [\Bitrix\Main\UserTable::class], - используем, когда не нужен кастомный конструктор, а параметры известны заранее
+        'constructor' => function () {
+          return new UserRepository(UserTable::class);
+        },
+      ],
+      // 'user.controller' => [
+      // 'className' => Otus\Entity\Main\UserController::class, - используем, если у класс нет аргументов в construct
+      // 'constuctorParameters' => [$sl->get('user.repository')],
+      // ],
+    ],
+  ],
+);
